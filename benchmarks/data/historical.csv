@@ -1,0 +1,8 @@
+observation_id,model,engine,os,quantization,evidence,prompt_tokens,output_tokens,prefill_low_tps,prefill_high_tps,decode_low_tps,decode_high_tps,mtp_acceptance_pct,notes,variant
+h01,Qwen4 35B A3B,NInfer,not recorded,IQ4_NL,retrospective_approx,38080,256,3600,4100,55,97,,13–18.5 s wall; exact configs vary.,"38,080 prompt"
+h02,Qwen4 35B A3B,NInfer,not recorded,IQ4_NL,retrospective_approx,114688,1024,3700,3800,64,78,,47–49 s wall.,"114,688 prompt"
+h03,Qwen4 35B A3B,Strata,WSL2,UD-IQ4_XS,retrospective_approx,38080,256,3700,3700,99,99,62.7,"Optimized MTP, 3 drafts; about 13 s wall.","MTP optimized, 38,080 prompt"
+h04,Qwen4 35B A3B,Strata,WSL2,UD-IQ4_XS,retrospective_approx,,,,,65.5,65.5,28.6,Earlier MTP observation; prompt size not preserved.,Earlier MTP
+h05,Inkling 2 Mini,NInfer,not recorded,IQ1_M / Q2_K_XL,retrospective_approx,,,1900,2000,60,79,,"128K capacity; variants pooled, not mapped per run.",128K capacity
+h06,Muse Glimmer 1.5 30B,llama.cpp,Windows,INT4 Q4_K,live_snapshot,,,,,3.43,3.43,,Live baseline generation snapshot; no final result.,Baseline (live)
+h07,Muse Glimmer 1.5 30B,llama.cpp,Windows,INT4 Q4_K,live_snapshot,,,,,4.19,4.19,,Live speculative snapshot; no final result. Not a controlled comparison.,Speculative (live)

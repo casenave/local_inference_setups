@@ -12,3 +12,5 @@ Retrospective notes, approximate values; raw logs not yet archived.
 ## Next experiment
 
 Compare native Windows Strata UD-IQ4_XS (HDD) and UD-Q4_K_XL (SSD), with identical 128K/MTP/int8 KV settings. No results yet. Storage placement is a confounder; measure load time separately and check for disk activity during inference.
+
+The original rounded observations are preserved here for context. The machine-readable historical data are in [historical.csv](data/historical.csv). Exact numeric logs available from subsequent experiments are now transcribed separately in [measurements.csv](data/measurements.csv).

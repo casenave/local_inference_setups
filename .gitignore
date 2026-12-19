@@ -10,3 +10,8 @@
 **/private/
 **/raw-private/
 __pycache__/
+*.safetensors
+*.gguf.*
+*.ninfer.*
+*.7z.*
+*.zip

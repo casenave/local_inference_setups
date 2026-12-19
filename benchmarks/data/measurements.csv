@@ -1,0 +1,41 @@
+run_id,config_id,evidence,workload,prompt_tokens,cached_prompt_tokens,evaluated_prompt_tokens,output_tokens,prefill_tps,decode_tps,wall_seconds,prefill_ms,decode_ms,vram_hit_pct,mtp_accepted,mtp_drafted,promotes,reasoning_tokens,notes
+r001,ni-8k,transcript_log,short-chat,25,0,25,512,28.395638475363207,18.208417956154044,,880.4169,28063.9428,,,,,,Output limit reached; reasoning and answer tokens counted together.
+r002,ni-8k,transcript_log,short-chat,25,0,25,512,28.290495864495316,18.527266028121847,,883.689,27580.9717,,,,,,Output limit reached; reasoning and answer tokens counted together.
+r003,ni-128k,transcript_log,progressive-prefix,7309,0,7309,256,216.83935829505512,15.659688128283577,50.005848,33706.9804,16283.8492,,,,,171,Synthetic repetitive prompt; prefill rate counts only newly evaluated tokens.
+r004,ni-128k,transcript_log,progressive-prefix,29157,6656,22501,256,271.34518782948396,16.178694505610657,98.7119287,82923.8955,15761.4695,,,,,171,Synthetic repetitive prompt; prefill rate counts only newly evaluated tokens.
+r005,ni-128k,transcript_log,progressive-prefix,58285,28416,29869,256,269.862153799276,16.54293159327816,126.146303,110682.4339,15414.4384,,,,,171,Synthetic repetitive prompt; prefill rate counts only newly evaluated tokens.
+r006,ni-128k,transcript_log,progressive-prefix,101973,57600,44373,256,228.99612930432795,14.900942130473243,210.986473,193771.8342,17113.0119,,,,,171,Synthetic repetitive prompt; prefill rate counts only newly evaluated tokens.
+r007,ni-128k,transcript_log,progressive-prefix,101973,101972,1,256,2.21462703576822,17.595079184894363,15.0381304,451.5433,14492.6884,,,,,171,Synthetic repetitive prompt; prefill rate counts only newly evaluated tokens. Final repeat is a warm-cache request.
+r008,st-a,transcript_log,strata-bench,512,,,128,96.53,23.86,,,,8.7,,,0,,One repeat; prompt length from CLI benchmark. Actual prompt tokens differ from NInfer's synthetic API test.
+r009,st-a,transcript_log,strata-bench,2048,,,128,96.7,22.84,,,,8.8,,,0,,One repeat; prompt length from CLI benchmark. Actual prompt tokens differ from NInfer's synthetic API test.
+r010,st-a,transcript_log,strata-bench,4096,,,128,104.79,23.66,,,,8.6,,,0,,One repeat; prompt length from CLI benchmark. Actual prompt tokens differ from NInfer's synthetic API test.
+r011,st-b,transcript_log,strata-bench,512,,,129,190.02,25.96,,,,23.0,83,138,180,,One repeat; prompt length from CLI benchmark. Actual prompt tokens differ from NInfer's synthetic API test.
+r012,st-b,transcript_log,strata-bench,2048,,,130,255.1,28.74,,,,36.4,78,156,204,,One repeat; prompt length from CLI benchmark. Actual prompt tokens differ from NInfer's synthetic API test.
+r013,st-b,transcript_log,strata-bench,4096,,,129,257.58,24.27,,,,30.7,75,162,212,,One repeat; prompt length from CLI benchmark. Actual prompt tokens differ from NInfer's synthetic API test.
+r014,st-c,transcript_log,strata-bench,512,,,128,259.39,23.78,,,,18.0,81,141,185,,One repeat; prompt length from CLI benchmark. Actual prompt tokens differ from NInfer's synthetic API test.
+r015,st-c,transcript_log,strata-bench,2048,,,128,422.39,27.87,,,,38.8,76,156,204,,One repeat; prompt length from CLI benchmark. Actual prompt tokens differ from NInfer's synthetic API test.
+r016,st-c,transcript_log,strata-bench,4096,,,129,442.23,30.72,,,,33.5,84,135,176,,One repeat; prompt length from CLI benchmark. Actual prompt tokens differ from NInfer's synthetic API test.
+r017,st-d,transcript_log,strata-bench,512,,,130,241.34,25.48,,,,26.6,81,147,385,,One repeat; prompt length from CLI benchmark. Actual prompt tokens differ from NInfer's synthetic API test.
+r018,st-d,transcript_log,strata-bench,2048,,,128,658.49,29.38,,,,42.6,79,147,384,,One repeat; prompt length from CLI benchmark. Actual prompt tokens differ from NInfer's synthetic API test.
+r019,st-d,transcript_log,strata-bench,4096,,,129,648.13,21.79,,,,36.2,75,162,425,,One repeat; prompt length from CLI benchmark. Actual prompt tokens differ from NInfer's synthetic API test.
+r020,st-e,transcript_log,strata-bench,4096,,,129,563.59,15.95,,,,17.8,74,165,216,,One repeat; prompt length from CLI benchmark. Actual prompt tokens differ from NInfer's synthetic API test.
+r021,st-e,transcript_log,strata-bench,16384,,,130,537.37,24.72,,,,20.3,86,132,172,,One repeat; prompt length from CLI benchmark. Actual prompt tokens differ from NInfer's synthetic API test.
+r022,st-e,transcript_log,strata-bench,32768,,,130,574.24,25.31,,,,20.7,85,135,176,,One repeat; prompt length from CLI benchmark. Actual prompt tokens differ from NInfer's synthetic API test.
+r023,st-e,transcript_log,strata-bench,65536,,,129,504.74,25.96,,,,21.2,90,117,152,,One repeat; prompt length from CLI benchmark. Actual prompt tokens differ from NInfer's synthetic API test.
+r024,st-e,transcript_log,strata-bench,114688,,,129,395.28,22.54,,,,19.3,80,147,192,,One repeat; prompt length from CLI benchmark. Actual prompt tokens differ from NInfer's synthetic API test.
+r025,st-f,transcript_log,strata-bench,4096,,,128,631.27,21.09,,,,13.6,75,159,208,,One repeat; prompt length from CLI benchmark. Actual prompt tokens differ from NInfer's synthetic API test.
+r026,st-f,transcript_log,strata-bench,32768,,,128,660.15,25.3,,,,14.2,83,135,176,,One repeat; prompt length from CLI benchmark. Actual prompt tokens differ from NInfer's synthetic API test.
+r027,st-g,transcript_log,strata-bench,4096,,,129,614.34,21.17,,,,1.6,81,144,0,,One repeat; prompt length from CLI benchmark. Actual prompt tokens differ from NInfer's synthetic API test.
+r028,st-g,transcript_log,strata-bench,32768,,,128,655.04,21.72,,,,1.6,83,135,0,,One repeat; prompt length from CLI benchmark. Actual prompt tokens differ from NInfer's synthetic API test.
+r029,st-h,transcript_log,strata-bench,4096,,,128,922.18,22.29,,,,0,83,135,0,,One repeat; prompt length from CLI benchmark. Actual prompt tokens differ from NInfer's synthetic API test.
+r030,st-h,transcript_log,strata-bench,32768,,,128,973.54,22.63,,,,0,83,135,0,,One repeat; prompt length from CLI benchmark. Actual prompt tokens differ from NInfer's synthetic API test.
+r031,st-i,transcript_log,strata-bench,4096,,,128,957.59,22.55,,,,0,,,0,,One repeat; prompt length from CLI benchmark. Actual prompt tokens differ from NInfer's synthetic API test.
+r032,st-i,transcript_log,strata-bench,32768,,,128,1020.51,22.97,,,,0,,,0,,One repeat; prompt length from CLI benchmark. Actual prompt tokens differ from NInfer's synthetic API test.
+r033,st-j,transcript_log,strata-bench,4096,,,128,661.26,25.93,,,,26.0,,,500,,One repeat; prompt length from CLI benchmark. Actual prompt tokens differ from NInfer's synthetic API test.
+r034,st-j,transcript_log,strata-bench,32768,,,128,705.4,27.14,,,,30.3,,,500,,One repeat; prompt length from CLI benchmark. Actual prompt tokens differ from NInfer's synthetic API test.
+r035,st-k,transcript_log,strata-bench,4096,,,128,779.75,25.12,,,,16.6,,,403,,One repeat; prompt length from CLI benchmark. Actual prompt tokens differ from NInfer's synthetic API test.
+r036,st-k,transcript_log,strata-bench,32768,,,128,868.21,25.0,,,,19.7,,,344,,One repeat; prompt length from CLI benchmark. Actual prompt tokens differ from NInfer's synthetic API test.
+r037,st-l,transcript_log,strata-bench,4096,,,128,422.91,28.13,,,,30.1,,,504,,One repeat; prompt length from CLI benchmark. Actual prompt tokens differ from NInfer's synthetic API test.
+r038,st-l,transcript_log,strata-bench,32768,,,128,449.67,30.89,,,,35.3,,,506,,One repeat; prompt length from CLI benchmark. Actual prompt tokens differ from NInfer's synthetic API test.
+r039,st-n,transcript_log,strata-bench,4096,,,128,402.66,27.75,,,,31.8,,,504,,One repeat; prompt length from CLI benchmark. Actual prompt tokens differ from NInfer's synthetic API test.
+r040,st-n,transcript_log,strata-bench,32768,,,128,414.31,30.2,,,,35.4,,,507,,One repeat; prompt length from CLI benchmark. Actual prompt tokens differ from NInfer's synthetic API test.

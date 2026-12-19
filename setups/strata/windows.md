@@ -1,17 +1,51 @@
-# Strata — native Windows
+# Strata — native Windows / Qwen4 35B A3B
 
-Planned comparison, not yet validated. Strata CLI 0.2.34 was installed during preparation.
+Planned comparison, not yet validated. Strata CLI 0.2.34 (build 0.1.84) was installed during preparation. The historical WSL2 optimized MTP run reached about 99 tok/s; this is the reference, not a native Windows result.
 
-Run one model at a time. Stop the previous server with `strata launch --stop`. Set STRATA_API_KEY locally; never commit its value.
+Run one model at a time. Stop an existing inference server before another launch uses the same port or memory.
 
-```powershell
-strata launch --family qwen4-35b-a3b --model UD-Q4_K_XL --data-dir "C:\LLM\Strata" --context 128k --kv int8 --parallel 1 --mtp on --drafting mtp --vision cpu --effort high --backend nvidia --tune skip --access local --port 8080 --api-key-env STRATA_API_KEY --save-preset "Qwen4-Q4KL-128K-MTP" --yes
-```
+## Smaller model (HDD)
 
 ```powershell
-strata launch --family qwen4-35b-a3b --model UD-IQ4_XS --data-dir "E:\LLM\Strata" --context 128k --kv int8 --parallel 1 --mtp on --drafting mtp --vision cpu --effort high --backend nvidia --tune skip --access local --port 8080 --api-key-env STRATA_API_KEY --save-preset "Qwen4-IQ4XS-128K-MTP" --yes
+strata launch `
+    --family qwen4-35b-a3b `
+    --model ud-iq4_xs `
+    --data-dir "E:\LLM\Strata" `
+    --context 128k `
+    --kv int8 `
+    --parallel 1 `
+    --mtp on `
+    --drafting mtp `
+    --vision cpu `
+    --effort high `
+    --backend nvidia `
+    --tune skip `
+    --access local `
+    --port 8080
 ```
 
-Use `--plan` instead of `--yes` to preview. Strata appends models/family to the data root. Prepared files can add substantial disk usage. Manually moving weights was not sufficient to make launch's download plan recognize the existing installation; a clean reinstall was chosen.
+Plan reported 34.6 GB download (32.0 GB model, 1.7 GB draft, 0.9 GB vision). Storage can exceed the download size because of engine-prepared model material.
 
-Record actual engine and CUDA versions after installation.
+## Larger model (SSD)
+
+```powershell
+strata launch `
+    --family qwen4-35b-a3b `
+    --model ud-q4_k_xl `
+    --data-dir "C:\LLM\Strata" `
+    --context 128k `
+    --kv int8 `
+    --parallel 1 `
+    --mtp on `
+    --drafting mtp `
+    --vision cpu `
+    --effort high `
+    --backend nvidia `
+    --tune skip `
+    --access local `
+    --port 8080
+```
+
+Plan reported 38.8 GB download (36.2 GB model, 1.7 GB draft, 0.9 GB vision). Append `--plan` to preview without changing anything. Strata appends models/family to the data root; moving only the visible weights did not make launch recognize the earlier installation, so a clean reinstall was chosen.
+
+These commands start the server after download; do not infer that either launch has already succeeded. Configure any API key locally, never in the repository. Record the actual engine/CUDA versions, placement, RAM, VRAM and disk activity. Different drives are a comparison confounder; measure load times separately and check whether inference is memory-resident.

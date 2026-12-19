@@ -1,21 +1,59 @@
 # Local inference setups
 
-Reproducible local LLM inference experiments on a consumer workstation: RTX 3080 (10 GB VRAM), Ryzen 9 3900X (12 cores / 24 threads), 64 GB RAM, Windows and WSL2 Debian.
+Reproducible local LLM inference experiments on one consumer workstation: **NVIDIA RTX 3080 (10 GB VRAM) · AMD Ryzen 9 3900X (12 cores / 24 threads) · 64 GB RAM · Windows / WSL2 Debian**.
 
-Focus: long-context inference (64–128K), CPU/GPU hybrid execution, quantization, speculative decoding, vision and agentic coding.
+Focus: long-context inference (64–128K), CPU/GPU hybrid execution, speculative decoding, quantization, vision and agentic coding. These are measurements from this machine, not model-quality rankings or vendor claims.
 
-## Historical observations
+## Throughput overview
 
-These are preliminary, rounded observations from previous local experiments, not controlled cross-engine comparisons. Exact logs and versions are not yet archived.
+![Observed generation throughput, separated by evidence quality](charts/overview.svg)
 
-| Model | Engine | Prefill (tok/s) | Decode (tok/s) |
-|---|---|---:|---:|
-| Qwen4 35B A3B IQ4_NL | NInfer | ~3,600–4,100 | ~55–97 |
-| Qwen4 35B A3B UD-IQ4_XS | Strata, MTP | ~3,700 | ~99 |
-| Inkling 2 Mini | NInfer | ~1,900–2,000 | ~60–79 |
-| Mistral 5 Nano MXFP4 | NInfer | ~230–270 | ~15–17 |
-| Glimmer Muse 1.5 30B | llama.cpp | — | ~3.43 baseline / ~4.19 speculative |
+The chart includes a mixture of workload sizes and settings. The earlier **~99 tok/s** Qwen4 result is a retrospective WSL2 Strata MTP observation, not a result yet reproduced on native Windows. Exact numeric rows were transcribed from terminal output; approximate or unfinished observations remain separate.
 
-See [historical notes](benchmarks/historical.md), [benchmark protocol](docs/benchmark-protocol.md) and [Windows Strata setup](setups/strata/windows.md).
+| Current finding | Observation |
+|---|---|
+| Qwen4 35B A3B, Strata MTP | Historical best ~99 tok/s, 62.7% draft acceptance; native Windows comparison pending |
+| Mistral 5 Nano, NInfer | 14.90–18.53 tok/s across recorded tests; 128K capacity and prefix reuse demonstrated |
+| Mistral 5 Nano, experimental Strata | Up to 30.89 tok/s at 32K prompt / 128K capacity; 1,020.51 tok/s prefill at a different chunk size |
+| Muse Glimmer 1.5 30B, llama.cpp | Live snapshots ~3.43 baseline / ~4.19 speculative; no completed timing |
 
-New measurements should include raw logs (sanitized), exact versions, context and generated token counts. Never publish credentials, private prompts or personal network details.
+[All benchmark results](benchmarks/results.md) · [Measurement CSV](benchmarks/data/measurements.csv) · [Configurations](benchmarks/data/configs.json) · [Earlier observations](benchmarks/historical.md)
+
+## Tuning Mistral 5 Nano on Strata
+
+![Strata Nano prefill and generation speed versus chunk size](charts/strata-chunk-tradeoff.svg)
+
+At the same 32,768-token prompt and 128K configured context, chunk 512 gave the best recorded decode rate (30.89 tok/s), while chunk 2048 gave the best recorded prefill rate (1,020.51 tok/s), with zero permanently resident routed experts. Each setting has one repeat; Windows VRAM availability also affects placement. A decode-oriented setup is not necessarily the fastest for a long *uncached* prompt.
+
+![Strata Nano prefill and generation speed across actual prompt lengths](charts/strata-long-context.svg)
+
+The experimental CLI reached 112K actual prompt tokens with a 128K capacity. In the tested implementation its stdin/stdout protocol reset sequence state for every generation request, and the OpenAI-compatible HTTP and persistent-prefix path was not available. These throughput results do not establish agentic serving readiness.
+
+## Long-context NInfer prefix cache
+
+![NInfer server processing times showing prefix reuse](charts/ninfer-prefix-cache.svg)
+
+Repeating the 101,973-token request reduced the newly evaluated prompt from 44,373 to **1** token. Wall time fell from 210.986 s to 15.038 s; the bars show server processing time, not wall time. The preceding request was already partially cached, so this is not a cold vs. warm benchmark.
+
+## Reproduce the setups
+
+- [Reference hardware](hardware/rtx3080-10gb.md)
+- [Strata / Qwen4 native Windows](setups/strata/windows.md) — UD-IQ4_XS versus UD-Q4_K_XL, pending measured results
+- [Strata / experimental Mistral 5 Nano](setups/strata/nano-experimental.md)
+- [NInfer / Mistral 5 Nano](setups/ninfer/mistral5-nano.md)
+- [llama.cpp / Muse Glimmer](setups/llama.cpp/glimmer.md)
+
+## Add a benchmark
+
+1. Record the exact configuration, versions and workload, then sanitize the terminal output.
+2. Append rows to [measurements.csv](benchmarks/data/measurements.csv) and new configurations to [configs.json](benchmarks/data/configs.json). Record approximations in [historical.csv](benchmarks/data/historical.csv), not in the measured-log dataset.
+3. Run the dependency-free Python reporting script and commit the data plus generated outputs:
+
+   ```bash
+   python scripts/render_benchmarks.py
+   python scripts/render_benchmarks.py --check
+   ```
+
+GitHub Actions checks data integrity and whether chart/report files match the committed source data. The overview includes new measurements automatically; dedicated experimental plots focus on known runs. See the [benchmark protocol](docs/benchmark-protocol.md), [data format](benchmarks/README.md), and [initial evidence notes](benchmarks/evidence/2026-12-18.md).
+
+Never publish credentials, private prompts, network details or weights. No model files are hosted here.

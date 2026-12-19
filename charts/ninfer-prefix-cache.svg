@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="464" viewBox="0 0 1040 464" role="img" aria-labelledby="title description">
+<title id="title">NInfer progressive prompt and exact-prefix cache</title><desc id="description">Stacked server prefill and generation times for five requests. The last repeats the preceding prompt and evaluates one new prompt token.</desc>
+<rect width="1040" height="464" fill="#ffffff"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="30.00" y="35.00" font-size="25" fill="#17283c" text-anchor="start" font-weight="700">NInfer: long-context prefix reuse</text>
+<text x="30.00" y="61.00" font-size="14" fill="#536579" text-anchor="start" font-weight="400">Mistral 5 Nano · 128K capacity · 256 generated tokens per request</text>
+<rect x="30.00" y="82.00" width="18.00" height="11.00" rx="2" fill="#2468a2"/>
+<text x="56.00" y="92.00" font-size="13" fill="#536579" text-anchor="start" font-weight="400">Prefill</text>
+<rect x="146.00" y="82.00" width="18.00" height="11.00" rx="2" fill="#007d83"/>
+<text x="172.00" y="92.00" font-size="13" fill="#536579" text-anchor="start" font-weight="400">Decode</text>
+<line x1="306.00" y1="111.00" x2="306.00" y2="357.00" stroke="#dae2ea" stroke-width="1"/>
+<text x="306.00" y="382.00" font-size="13" fill="#536579" text-anchor="middle" font-weight="400">0</text>
+<line x1="428.80" y1="111.00" x2="428.80" y2="357.00" stroke="#dae2ea" stroke-width="1"/>
+<text x="428.80" y="382.00" font-size="13" fill="#536579" text-anchor="middle" font-weight="400">50</text>
+<line x1="551.60" y1="111.00" x2="551.60" y2="357.00" stroke="#dae2ea" stroke-width="1"/>
+<text x="551.60" y="382.00" font-size="13" fill="#536579" text-anchor="middle" font-weight="400">100</text>
+<line x1="674.40" y1="111.00" x2="674.40" y2="357.00" stroke="#dae2ea" stroke-width="1"/>
+<text x="674.40" y="382.00" font-size="13" fill="#536579" text-anchor="middle" font-weight="400">150</text>
+<line x1="797.20" y1="111.00" x2="797.20" y2="357.00" stroke="#dae2ea" stroke-width="1"/>
+<text x="797.20" y="382.00" font-size="13" fill="#536579" text-anchor="middle" font-weight="400">200</text>
+<line x1="920.00" y1="111.00" x2="920.00" y2="357.00" stroke="#dae2ea" stroke-width="1"/>
+<text x="920.00" y="382.00" font-size="13" fill="#536579" text-anchor="middle" font-weight="400">250</text>
+<text x="30.00" y="129.00" font-size="15" fill="#17283c" text-anchor="start" font-weight="700">7,309 prompt tokens</text>
+<text x="30.00" y="148.00" font-size="12" fill="#536579" text-anchor="start" font-weight="400">0 cached · 0.0%</text>
+<rect x="306.00" y="115.00" width="82.78" height="25.00" rx="0" fill="#2468a2"/>
+<rect x="388.78" y="115.00" width="39.99" height="25.00" rx="0" fill="#007d83"/>
+<text x="437.78" y="133.00" font-size="14" fill="#17283c" text-anchor="start" font-weight="700">50.0 s</text>
+<text x="30.00" y="178.00" font-size="15" fill="#17283c" text-anchor="start" font-weight="700">29,157 prompt tokens</text>
+<text x="30.00" y="197.00" font-size="12" fill="#536579" text-anchor="start" font-weight="400">6,656 cached · 22.8%</text>
+<rect x="306.00" y="164.00" width="203.66" height="25.00" rx="0" fill="#2468a2"/>
+<rect x="509.66" y="164.00" width="38.71" height="25.00" rx="0" fill="#007d83"/>
+<text x="557.37" y="182.00" font-size="14" fill="#17283c" text-anchor="start" font-weight="700">98.7 s</text>
+<text x="30.00" y="227.00" font-size="15" fill="#17283c" text-anchor="start" font-weight="700">58,285 prompt tokens</text>
+<text x="30.00" y="246.00" font-size="12" fill="#536579" text-anchor="start" font-weight="400">28,416 cached · 48.8%</text>
+<rect x="306.00" y="213.00" width="271.84" height="25.00" rx="0" fill="#2468a2"/>
+<rect x="577.84" y="213.00" width="37.86" height="25.00" rx="0" fill="#007d83"/>
+<text x="624.69" y="231.00" font-size="14" fill="#17283c" text-anchor="start" font-weight="700">126.1 s</text>
+<text x="30.00" y="276.00" font-size="15" fill="#17283c" text-anchor="start" font-weight="700">101,973 prompt tokens</text>
+<text x="30.00" y="295.00" font-size="12" fill="#536579" text-anchor="start" font-weight="400">57,600 cached · 56.5%</text>
+<rect x="306.00" y="262.00" width="475.90" height="25.00" rx="0" fill="#2468a2"/>
+<rect x="781.90" y="262.00" width="42.03" height="25.00" rx="0" fill="#007d83"/>
+<text x="832.93" y="280.00" font-size="14" fill="#17283c" text-anchor="start" font-weight="700">210.9 s</text>
+<text x="30.00" y="325.00" font-size="15" fill="#17283c" text-anchor="start" font-weight="700">101,973 prompt tokens</text>
+<text x="30.00" y="344.00" font-size="12" fill="#536579" text-anchor="start" font-weight="400">101,972 cached · 99.999%</text>
+<rect x="306.00" y="311.00" width="1.11" height="25.00" rx="0" fill="#2468a2"/>
+<rect x="307.11" y="311.00" width="35.59" height="25.00" rx="0" fill="#007d83"/>
+<text x="351.70" y="329.00" font-size="14" fill="#17283c" text-anchor="start" font-weight="700">14.9 s</text>
+<text x="613.00" y="406.00" font-size="14" fill="#536579" text-anchor="middle" font-weight="400">Server processing time (seconds)</text>
+<text x="30.00" y="442.00" font-size="13" fill="#536579" text-anchor="start" font-weight="400">Final row repeats the previous prompt; only one token was evaluated. Not a cold-prefill comparison.</text>
+</g></svg>
