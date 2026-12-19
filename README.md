@@ -8,16 +8,20 @@ Focus: long-context inference (64–128K), CPU/GPU hybrid execution, speculative
 
 ![Observed generation throughput, separated by evidence quality](charts/overview.svg)
 
-The chart includes a mixture of workload sizes and settings. The earlier **~99 tok/s** Qwen4 result is a retrospective WSL2 Strata MTP observation, not a result yet reproduced on native Windows. Exact numeric rows were transcribed from terminal output; approximate or unfinished observations remain separate.
+The chart includes a mixture of workload sizes and settings. The earlier **~99 tok/s** Qwen4 result is a retrospective WSL2 Strata MTP observation, a different workload from the native Windows standard benchmark. Exact numeric rows were transcribed from terminal output; approximate or unfinished observations remain separate.
 
 | Current finding | Observation |
 |---|---|
-| Qwen4 35B A3B, Strata MTP | Historical best ~99 tok/s, 62.7% draft acceptance; native Windows comparison pending |
+| Qwen4 35B A3B, Strata MTP | Historical best ~99 tok/s, 62.7% draft acceptance; native Windows IQ4_XS: up to 96.7 tok/s median decode and 4556 tok/s median prefill |
 | Mistral 5 Nano, NInfer | 14.90–18.53 tok/s across recorded tests; 128K capacity and prefix reuse demonstrated |
 | Mistral 5 Nano, experimental Strata | Up to 30.89 tok/s at 32K prompt / 128K capacity; 1,020.51 tok/s prefill at a different chunk size |
 | Muse Glimmer 1.5 30B, llama.cpp | Live snapshots ~3.43 baseline / ~4.19 speculative; no completed timing |
 
 [All benchmark results](benchmarks/results.md) · [Measurement CSV](benchmarks/data/measurements.csv) · [Configurations](benchmarks/data/configs.json) · [Earlier observations](benchmarks/historical.md)
+
+## Native Windows Qwen4 benchmarks
+
+[Four-run comparison and individual performance repeats](benchmarks/strata-windows-2026-12-19.md): IQ4_XS is substantially faster than Q4_K_XL. MTP and DFlash2 are close on SSD, with MTP ahead at 16K decode. These runs are reported separately from the historical chart dataset.
 
 ## Tuning Mistral 5 Nano on Strata
 
@@ -38,7 +42,7 @@ Repeating the 101,973-token request reduced the newly evaluated prompt from 44,3
 ## Reproduce the setups
 
 - [Reference hardware](hardware/rtx3080-10gb.md)
-- [Strata / Qwen4 native Windows](setups/strata/windows.md) — UD-IQ4_XS versus UD-Q4_K_XL, pending measured results
+- [Strata / Qwen4 native Windows](setups/strata/windows.md) — UD-IQ4_XS versus UD-Q4_K_XL, four completed runs; IQ4_XS preferred
 - [Strata / experimental Mistral 5 Nano](setups/strata/nano-experimental.md)
 - [NInfer / Mistral 5 Nano](setups/ninfer/mistral5-nano.md)
 - [llama.cpp / Muse Glimmer](setups/llama.cpp/glimmer.md)
