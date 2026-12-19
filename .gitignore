@@ -1,0 +1,12 @@
+*.gguf
+*.ninfer
+*.strata
+*.bin
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+**/private/
+**/raw-private/
+__pycache__/
