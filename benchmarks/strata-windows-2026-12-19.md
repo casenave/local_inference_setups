@@ -26,6 +26,25 @@ Each cell lists three rates in run order (tokens/s).
 
 Run IDs in table order: 20261219T080135Z-91baeace, 20261219T080943Z-8549cbee, 20261219T084401Z-e19fb91e (DFlash2), and the MTP SSD run from the supplied archive. IQ4_XS trunk SHA256 2d1d1cd54a2020ada6740f8b629ab2a82348f710751d67750ba477958e6fe7f7; Q4_K_XL trunk SHA256 669b6a058dc58f8e8c69c2ac5597c3fc0ce663fda92ce9901a6e1582fd5d7ab3.
 
-Prefer IQ4_XS on this hardware. On SSD, MTP is 12.4% faster in 16K decode than DFlash2, but DFlash2 is faster at 4K. Neither quality ranking nor a general long-context advantage is established. HDD/SSD comparisons are confounded by run-to-run variation and unknown effective engine settings. The 128K capacity is configured, not tested at full prompt length. The historical WSL2 99 tok/s result used a different workload. Raw response streams and local metadata are not published in this summary.
+Prefer IQ4_XS on this hardware. The requested MTP preset is 12.4% faster in 16K decode than the requested DFlash2 preset, but effective drafting was not verified. Later telemetry explicitly reports that DFlash2 is only for Qwen3.8-Flash-Next; the DFlash2-labelled run may have fallen back to MTP. This is not a validated comparison of drafting algorithms. Neither quality ranking nor a general long-context advantage is established. HDD/SSD comparisons are confounded by run-to-run variation and unknown effective engine settings. The 128K capacity is configured, not tested at full prompt length. The historical WSL2 99 tok/s result used a different workload. Raw response streams and local metadata are not published in this summary.
 
 Next: inspect effective engine configuration, compare CUDA 12.6 if available, tune, then test actual 38K/64K/112K/near-128K prompts and prefix reuse.
+
+
+## Final configuration and long-context results
+
+Thorough tuning with Chrome and ChatGPT open retained the original settings (operator report). Stable Windows feed offers CUDA 13 for the generic engine; CUDA 12 is listed for Linux. The specialized Windows CUDA 12 package was not established. No further tuning planned.
+
+Effective /metrics configuration: INT8 KV, 131072 context, 16384 resident KV, 1799/10240 expert slots, 2923 MiB expert cache, MTP max 3, spec 12, lookup 3, 11 CPU workers, PCIe fraction 0.25, prefill cap 4096, stages 1, pipe 0, conversation cache 4096 MiB / 4 slots. Drafting note: MTP (DFlash2 is for Qwen3.8-Flash-Next only). Engine package build ID reports CUDA 13.0; earlier CUDA 13.4 label refers to reported runtime, not necessarily compiler version.
+
+Synthetic simulation records, 1024 generated tokens, xhigh reasoning, temperature 1, top_p .95, top_k 20. Three repeats per target; first cold-labelled request at 4K and 16K had cached tokens and is excluded from cold medians. Warm means immediate identical prompt replay. Actual prompt lengths 4110–4119, 16368–16378, 38065–38094.
+
+| Target | Cold prefill tok/s | Cold decode tok/s | Warm decode tok/s | Cold TTFT s | Warm TTFT s | Cold wall s | Warm wall s |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 4096 | 2739.1 | 101.1 | 93.6 | 1.338 | .077 | 11.494 | 11.016 |
+| 16384 | 4022.05 | 95.8 | 96.9 | 3.947 | .076 | 14.610 | 10.567 |
+| 38080 | 3924.2 | 90.2 | 94.7 | 9.591 | .085 | 20.795 | 10.856 |
+
+At 38K, all warm requests reused all but four prompt tokens; median engine TTFT fell 113x and wall time fell 48%. MTP acceptance across reported requests ranged 66.8–87.8%. TTFT is server first-engine-token latency, not client streaming latency. 64K–128K measurements were not supplied. Exact replay is not a test of incremental agent conversations.
+
+Final recommendation: native Windows, IQ4_XS on SSD, MTP, 128K configured, CPU vision, existing tuned settings. No additional tuning needed for current use.
