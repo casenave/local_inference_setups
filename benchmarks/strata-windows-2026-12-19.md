@@ -45,6 +45,12 @@ Synthetic simulation records, 1024 generated tokens, xhigh reasoning, temperatur
 | 16384 | 4022.05 | 95.8 | 96.9 | 3.947 | .076 | 14.610 | 10.567 |
 | 38080 | 3924.2 | 90.2 | 94.7 | 9.591 | .085 | 20.795 | 10.856 |
 
-At 38K, all warm requests reused all but four prompt tokens; median engine TTFT fell 113x and wall time fell 48%. MTP acceptance across reported requests ranged 66.8–87.8%. TTFT is server first-engine-token latency, not client streaming latency. 64K–128K measurements were not supplied. Exact replay is not a test of incremental agent conversations.
+At 38K, all warm requests reused all but four prompt tokens; median engine TTFT fell 113x and wall time fell 48%. MTP acceptance across reported requests ranged 66.8–87.8%. TTFT is server first-engine-token latency, not client streaming latency. The subsequently pushed raw log contains one completed 64K pair: 65,555 prompt tokens, 1,024 generated, cold prefill 3,832.6 tok/s, cold decode 102.9 tok/s, warm decode 77.5 tok/s, TTFT 16.914 → 0.107 s, wall 26.975 → 13.270 s, 65,551 cached tokens. This is a single pair, not a three-repeat median. No 112K or 126K results are present. Exact replay is not a test of incremental agent conversations.
 
 Final recommendation: native Windows, IQ4_XS on SSD, MTP, 128K configured, CPU vision, existing tuned settings. No additional tuning needed for current use.
+
+## Raw evidence
+
+- [Long-context results (20 requests)](2026-12-19-strata-mtp-long-context/results.jsonl) and [metadata](2026-12-19-strata-mtp-long-context/metadata.json)
+- [Benchmark script](../scripts/benchmark_long_context.py)
+- Standard runs: [IQ4 HDD](2026-12-19-strata-windows-iq4-xs/), [Q4 SSD](2026-12-19-strata-windows-q4-k-xl/), [DFlash2 requested](2026-12-19-strata-windows-iq4-xs-dflash2-ssd/), [MTP SSD](2026-12-19-strata-windows-iq4-xs-mtp-ssd/).
