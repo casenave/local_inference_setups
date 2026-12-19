@@ -1,6 +1,6 @@
 # Strata — native Windows / Qwen4 35B A3B
 
-Planned comparison, not yet validated. Strata CLI 0.2.34 (build 0.1.84) was installed during preparation. The historical WSL2 optimized MTP run reached about 99 tok/s; this is the reference, not a native Windows result.
+Four standard benchmarks completed; see [results](../../benchmarks/strata-windows-2026-12-19.md). Strata CLI 0.2.34 (build 0.1.84) was installed during preparation. The historical WSL2 optimized MTP run reached about 99 tok/s; this is the reference, not a native Windows result.
 
 Run one model at a time. Stop an existing inference server before another launch uses the same port or memory.
 
@@ -48,4 +48,12 @@ strata launch `
 
 Plan reported 38.8 GB download (36.2 GB model, 1.7 GB draft, 0.9 GB vision). Append `--plan` to preview without changing anything. Strata appends models/family to the data root; moving only the visible weights did not make launch recognize the earlier installation, so a clean reinstall was chosen.
 
-These commands start the server after download; do not infer that either launch has already succeeded. Configure any API key locally, never in the repository. Record the actual engine/CUDA versions, placement, RAM, VRAM and disk activity. Different drives are a comparison confounder; measure load times separately and check whether inference is memory-resident.
+Both quantizations were tested. IQ4_XS is now preferred and installed on SSD; the HDD and larger-model commands above are historical. Configure any API key locally, never in the repository. Record the actual engine/CUDA versions, placement, RAM, VRAM and disk activity. Different drives are a comparison confounder; measure load times separately and check whether inference is memory-resident.
+
+## Current reference (SSD)
+
+```powershell
+strata launch --preset "Qwen4-128K-MTP" --data-dir "C:\LLM\Strata\models" --plan
+```
+
+Check that no unexpected download is planned, then replace `--plan` with `--restart --yes`. For DFlash2 use preset `Qwen4-128K-DFlash2` with the same data directory. Keep credentials in the local environment. Engine 0.1.84 / CUDA 13.4 was confirmed by the reports.
