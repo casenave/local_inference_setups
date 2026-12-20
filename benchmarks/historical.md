@@ -9,8 +9,8 @@ Retrospective notes, approximate values; raw logs not yet archived.
 - Experimental Strata Mistral 5 Nano: chunk 512 ~422–450 prefill and ~28–31 decode; chunk 2048 ~1,000 prefill and ~23 decode. Experimental CLI lacked persistent HTTP serving and prefix reuse in tested setup.
 - Glimmer Muse 1.5 30B, llama.cpp, 32K configured context: ~3.43 decode baseline, ~4.19 with speculative decoding. Not retained as primary setup.
 
-## Next experiment
+## Subsequent experiments
 
-Compare native Windows Strata UD-IQ4_XS (HDD) and UD-Q4_K_XL (SSD), with identical 128K/MTP/int8 KV settings. No results yet. Storage placement is a confounder; measure load time separately and check for disk activity during inference.
+The Windows comparison is complete: see [four-run comparison](strata-windows-2026-12-19.md) and [256K campaign](strata-256k-2026-12-19.md). Historical raw logs and per-variant mappings remain unavailable; do not reconstruct exact flags from approximate observations.
 
 The original rounded observations are preserved here for context. The machine-readable historical data are in [historical.csv](data/historical.csv). Exact numeric logs available from subsequent experiments are now transcribed separately in [measurements.csv](data/measurements.csv).

@@ -50,10 +50,14 @@ Plan reported 38.8 GB download (36.2 GB model, 1.7 GB draft, 0.9 GB vision). App
 
 Both quantizations were tested. IQ4_XS is now preferred and installed on SSD; the HDD and larger-model commands above are historical. Configure any API key locally, never in the repository. Record the actual engine/CUDA versions, placement, RAM, VRAM and disk activity. Different drives are a comparison confounder; measure load times separately and check whether inference is memory-resident.
 
-## Current reference (SSD)
+## 128K reference (SSD)
 
 ```powershell
 strata launch --preset "Qwen4-128K-MTP" --data-dir "C:\LLM\Strata\models" --plan
 ```
 
 Check that no unexpected download is planned, then replace `--plan` with `--restart --yes`. For DFlash2 use preset `Qwen4-128K-DFlash2` with the same data directory. Keep credentials in the local environment. Engine 0.1.84 / CUDA 13.4 was confirmed by the reports.
+
+## 256K long-context option
+
+The 256K MTP preset was subsequently used on this workstation. Inspect the launch plan with `strata launch --preset "Qwen4-256K-MTP" --data-dir "E:\LLM\Strata\models" --plan` (operator-reported path; adjust locally). See [actual 256K campaign results](../../benchmarks/strata-256k-2026-12-19.md). Keep 128K when the larger capacity is unnecessary; the 256K setup has a smaller conversation cache and expert cache. No controlled quality comparison establishes a universal preference.

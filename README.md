@@ -23,6 +23,10 @@ The chart includes a mixture of workload sizes and settings. The earlier **~99 t
 
 [Four-run comparison and individual performance repeats](benchmarks/strata-windows-2026-12-19.md): IQ4_XS is substantially faster than Q4_K_XL. MTP and DFlash2 are close on SSD, with MTP ahead at 16K decode. These runs are reported separately from the historical chart dataset.
 
+## Qwen4 at 256K configured capacity
+
+[256K campaign results](benchmarks/strata-256k-2026-12-19.md): 14 completed requests, up to 245,721 actual prompt tokens plus 1,024 generated. At that length cold prefill was 3,437.5 tok/s, cold decode 87.9 tok/s and warm decode 89.3 tok/s. Exact replay reduced wall time from 83.387 to 11.678 s. Single repeats; the 258K target has no completed record. The 256K preset is a tested long-context option, not proof of quality at that length.
+
 ## Tuning Mistral 5 Nano on Strata
 
 ![Strata Nano prefill and generation speed versus chunk size](charts/strata-chunk-tradeoff.svg)
@@ -46,6 +50,10 @@ Repeating the 101,973-token request reduced the newly evaluated prompt from 44,3
 - [Strata / experimental Mistral 5 Nano](setups/strata/nano-experimental.md)
 - [NInfer / Mistral 5 Nano](setups/ninfer/mistral5-nano.md)
 - [llama.cpp / Muse Glimmer](setups/llama.cpp/glimmer.md)
+
+## Pending evaluation
+
+[Official Strata Nano release](setups/strata/nano-official.md) is available but not yet locally benchmarked. [Agentic coding protocol](docs/agentic-benchmark-protocol.md) defines the next quality comparison.
 
 ## Add a benchmark
 
