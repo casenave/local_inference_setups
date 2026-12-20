@@ -27,6 +27,10 @@ The chart includes a mixture of workload sizes and settings. The earlier **~99 t
 
 [256K campaign results](benchmarks/strata-256k-2026-12-19.md): 14 completed requests, up to 245,721 actual prompt tokens plus 1,024 generated. At that length cold prefill was 3,437.5 tok/s, cold decode 87.9 tok/s and warm decode 89.3 tok/s. Exact replay reduced wall time from 83.387 to 11.678 s. Single repeats; the 258K target has no completed record. The 256K preset is a tested long-context option, not proof of quality at that length.
 
+## OpenCode V2 and serving follow-up
+
+[December 20 follow-up](benchmarks/strata-opencode-2026-12-20.md): one short-prompt API request reached 103.7 tok/s over 8192 generated tokens, with 71.25% draft acceptance. OpenCode v2.6.6 accepts the array-shaped xhigh variant configuration; actual reasoning-effort semantics remain unverified. Separate concurrency observations favor a single inference slot for individual latency. These ad hoc tests are not included in the standardized charts.
+
 ## Tuning Mistral 5 Nano on Strata
 
 ![Strata Nano prefill and generation speed versus chunk size](charts/strata-chunk-tradeoff.svg)
@@ -53,7 +57,7 @@ Repeating the 101,973-token request reduced the newly evaluated prompt from 44,3
 
 ## Pending evaluation
 
-[Official Strata Nano release](setups/strata/nano-official.md) is available but not yet locally benchmarked. [Agentic coding protocol](docs/agentic-benchmark-protocol.md) defines the next quality comparison.
+[Official Strata Nano release](setups/strata/nano-official.md) is available; initial local Compact observations (~27 tok/s) are not yet standardized benchmarks. Long-context allocation, vision and sampling fixes remain to be validated; Ultra is a planned comparison. [Agentic coding protocol](docs/agentic-benchmark-protocol.md) defines the next quality comparison.
 
 ## Add a benchmark
 
