@@ -19,6 +19,10 @@ The chart includes a mixture of workload sizes and settings. The earlier **~99 t
 
 [All benchmark results](benchmarks/results.md) · [Measurement CSV](benchmarks/data/measurements.csv) · [Configurations](benchmarks/data/configs.json) · [Earlier observations](benchmarks/historical.md)
 
+## December 21 runtime update
+
+Operator terminal output confirms Strata 0.2.37, Control 0.1.89 and Qwen4 engine 0.1.89 (Windows CUDA 13 package). NemoChonk engine unchanged. Repeat the 256K MTP campaign with the existing UD-IQ4_XS weights before testing DFlash2. New throughput measurements are pending; all existing figures remain historical. See [reproduction commands](setups/strata/windows.md#december-21-engine-update).
+
 ## Native Windows Qwen4 benchmarks
 
 [Four-run comparison and individual performance repeats](benchmarks/strata-windows-2026-12-19.md): IQ4_XS is substantially faster than Q4_K_XL. MTP and DFlash2 are close on SSD, with MTP ahead at 16K decode. These runs are reported separately from the historical chart dataset.
