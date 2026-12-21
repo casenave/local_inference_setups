@@ -65,3 +65,20 @@ Variants low/high/max are operator-reported model-supported levels; this mapping
 One OpenCode session produced raw special tokens and repetitive text. Direct API tests at temperature 0.7 produced correct Fibonacci code and a valid structured read_file tool call. A fresh OpenCode session subsequently generated coherent text at 32 tok/s, loaded Unreal skills and invoked MCP discovery tools. Full task completion and image input remain unverified. An unsupported medium effort setting is a hypothesis, not an established cause.
 
 Upstream status from operator API output earlier on Dec 20: #10363, #10407, #10371 and #10138 open/unmerged. #10332 and #10403 closed without merge, with related concepts credited in 0.2.36 release notes. No fresh status verification at time of this update. Do not extrapolate upstream performance claims to this GPU.
+
+
+## December 21 deployment and outlook
+
+Compact moved to E:\LLM\Strata\models (Nano-256K-Auto preset updated); Qwen4 remains on E:; Ultra installed on C:. NemoChonk engine 0.1.87. Both Nano variants launched at 256K configured capacity, single slot, CPU vision. Ultra launch:
+
+```powershell
+strata launch --model ultra --family nemochonk --data-dir "C:\LLM\Strata\models" --context 256k --vision cpu --parallel 1 --mtp on --tune skip --access local --port 8080
+```
+
+Add --api-key-env STRATA_API_KEY for authenticated OpenCode serving. Ultra short chat UI displayed approximately 29.74 tok/s (145 tokens, 4.9 s); ad hoc observation, not a standardized decode benchmark. No full 256K Ultra workload or controlled draft acceptance measurement yet. OpenCode 2.6.6 lists local/qwen4, local/nemochonk-compact and local/nemochonk-ultra; Ultra max variant visible. Full agentic task validation pending. Profile commands strata-qwen/compact/ultra, opencode-qwen/compact/ultra, stop-strata and strata-status; mistral aliases select Ultra. NInfer installation and Inkling provider removed from active setup; historical results retained. Pi 1.10.0 uninstalled and its configuration deleted.
+
+### Upstream forecast (not a measurement)
+
+PRs checked Dec 21: [#10496](https://github.com/Niko1221/Strata/pull/10496) open, consolidates #10363/#10407/#10473 sampling fixes in standalone engine; external mixed four-GPU GGUF benchmark 27.8 to 72.1 tok/s at 4K, not directly transferable to native Ultra ncx. [#10438](https://github.com/Niko1221/Strata/pull/10438) open, sparse MXFP4 expert kernels and allocation; external AVX2-only code/prose gains 22–29%, physical Zen2 and Windows untested and host mirror may exceed available RAM. [#10470](https://github.com/Niko1221/Strata/pull/10470) draft, native ncx sampled speculation depends on #10469, opt-in and no controlled hardware A/B on that branch. [#10476](https://github.com/Niko1221/Strata/pull/10476) open, fixes warmed DMTP embedding race. [#10530](https://github.com/Niko1221/Strata/pull/10530) open integration rollup of 174 community PRs, Windows and Ampere untested, remaining test failures. Integration and signed release dates uncertain.
+
+Conditional Dec 28 forecast for Ultra on this workstation: 30–35 tok/s conservative, 35–45 central, 45–55 favorable, 60+ possible on highly predictable edits but not expected sustained. Judgment ranges, not measured data; no multiplication of overlapping PR gains. Compare same native pack, actual prompt lengths, temperature, effort, draft acceptance, and 1024+ generated tokens before/after. Record prefill and wall time separately.
